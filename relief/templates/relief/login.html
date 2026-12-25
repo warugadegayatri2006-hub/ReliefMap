@@ -1,0 +1,98 @@
+
+{% extends 'relief/base.html' %}
+
+{% block title %}Login | ReliefMap{% endblock %}
+
+{% block content %}
+<style>
+.auth-section {
+    max-width: 520px;
+    margin: 55px auto;
+    padding: 20px;
+}
+.auth-card {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+}
+.auth-card h1 {
+    color: #0878c9;
+    text-align: center;
+    font-size: 32px;
+}
+.auth-card p {
+    text-align: center;
+    color: #64748b;
+    font-size: 16px;
+}
+.auth-card label {
+    display: block;
+    margin: 16px 0 7px;
+    font-weight: bold;
+}
+.auth-card input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccd8e2;
+    border-radius: 9px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+.auth-card button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #0878c9, #13b8a6);
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.auth-card ul {
+    color: #d14343;
+    font-size: 14px;
+}
+.auth-link {
+    margin-top: 20px;
+    text-align: center;
+}
+.auth-link a {
+    color: #0878c9;
+    font-weight: bold;
+}
+</style>
+
+<section class="auth-section">
+    <div class="auth-card">
+        <h1>Welcome Back!</h1>
+        <p>Login to your ReliefMap account</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <label>{{ field.label }}</label>
+                {{ field }}
+
+                {% for error in field.errors %}
+                    <ul><li>{{ error }}</li></ul>
+                {% endfor %}
+            {% endfor %}
+
+            {% for error in form.non_field_errors %}
+                <p style="color:red;">{{ error }}</p>
+            {% endfor %}
+
+            <button type="submit">Login</button>
+        </form>
+
+        <div class="auth-link">
+            Don't have an account?
+            <a href="{% url 'register' %}">Create Account</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

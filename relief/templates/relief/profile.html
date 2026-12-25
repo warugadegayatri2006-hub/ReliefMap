@@ -1,0 +1,159 @@
+
+{% extends 'relief/base.html' %}
+
+{% block title %}My Profile | ReliefMap{% endblock %}
+
+{% block content %}
+<style>
+.profile-section {
+    max-width: 1050px;
+    margin: 45px auto;
+    padding: 20px;
+}
+.profile-banner {
+    background: linear-gradient(135deg, #0878c9, #13b8a6);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+    border-radius: 20px;
+}
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: white;
+    color: #0878c9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    font-weight: bold;
+    margin: 0 auto 15px;
+}
+.profile-card {
+    background: white;
+    padding: 28px;
+    margin-top: 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 22px rgba(0,0,0,0.08);
+}
+.profile-card h2 {
+    color: #0878c9;
+    margin-bottom: 20px;
+}
+.profile-detail {
+    padding: 13px 0;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 17px;
+}
+.profile-detail strong {
+    display: inline-block;
+    width: 150px;
+}
+.activity-item {
+    padding: 18px;
+    margin-bottom: 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+.activity-item h3 {
+    color: #0878c9;
+    margin-bottom: 8px;
+}
+.activity-item p {
+    margin: 6px 0;
+    font-size: 16px;
+}
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    background: #e0f2fe;
+    color: #075985;
+    border-radius: 20px;
+    font-weight: bold;
+}
+.logout-button {
+    margin-top: 22px;
+    padding: 13px 25px;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.empty-message {
+    color: #64748b;
+    padding: 15px 0;
+}
+</style>
+
+<section class="profile-section">
+
+    <div class="profile-banner">
+        <div class="profile-avatar">
+            {{ user.username|first|upper }}
+        </div>
+        <h1>My Profile</h1>
+        <p>Welcome to your ReliefMap account!</p>
+    </div>
+
+    <div class="profile-card">
+        <h2>Account Information</h2>
+
+        <div class="profile-detail">
+            <strong>Username:</strong> {{ user.username }}
+        </div>
+
+        <div class="profile-detail">
+            <strong>Email:</strong> {{ user.email|default:"Not provided" }}
+        </div>
+
+        <div class="profile-detail">
+            <strong>Member Since:</strong> {{ user.date_joined|date:"d M Y" }}
+        </div>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-button">Logout</button>
+        </form>
+    </div>
+
+    <div class="profile-card">
+        <h2>My Help Requests</h2>
+
+        {% for item in user_requests %}
+            <div class="activity-item">
+                <h3>{{ item.category }}</h3>
+                <p><strong>Location:</strong> {{ item.location }}</p>
+                <p><strong>People:</strong> {{ item.people }}</p>
+                <p><strong>Urgency:</strong> {{ item.urgency }}</p>
+                <p><strong>Date:</strong> {{ item.created_at|date:"d M Y" }}</p>
+                <p><strong>Status:</strong>
+                    <span class="status">{{ item.status }}</span>
+                </p>
+            </div>
+        {% empty %}
+            <p class="empty-message">You haven't submitted any help requests yet.</p>
+        {% endfor %}
+    </div>
+
+    <div class="profile-card">
+        <h2>My Volunteer Registrations</h2>
+
+        {% for item in user_volunteer_registrations %}
+            <div class="activity-item">
+                <h3>{{ item.full_name }}</h3>
+                <p><strong>Skills:</strong> {{ item.skills }}</p>
+                <p><strong>Location:</strong> {{ item.location }}</p>
+                <p><strong>Availability:</strong> {{ item.availability }}</p>
+                <p><strong>Date:</strong> {{ item.created_at|date:"d M Y" }}</p>
+            </div>
+        {% empty %}
+            <p class="empty-message">You haven't registered as a volunteer yet.</p>
+        {% endfor %}
+    </div>
+
+</section>
+{% endblock %}

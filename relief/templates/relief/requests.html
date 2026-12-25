@@ -1,0 +1,405 @@
+
+{% extends 'relief/base.html' %}
+
+{% block title %}Help Requests | ReliefMap{% endblock %}
+
+{% block extra_css %}
+<style>
+.requests-page {
+    padding: 55px 0 80px;
+    background: linear-gradient(135deg, #edf2ff, #f5efff, #e5fafa);
+    min-height: 80vh;
+}
+
+.requests-container {
+    width: 92%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.requests-banner {
+    padding: 42px 48px;
+    border-radius: 22px;
+    color: white;
+    background: linear-gradient(115deg, #2457e6, #713ee8, #00a99d);
+    box-shadow: 0 12px 30px rgba(45, 65, 150, .2);
+    margin-bottom: 30px;
+}
+
+.requests-banner .eyebrow {
+    color: #a8fff0;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.requests-banner h1 {
+    font-size: 44px;
+    font-weight: 900;
+    margin: 10px 0;
+}
+
+.requests-banner p {
+    font-size: 20px;
+    color: #f0f4ff;
+}
+
+.request-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 35px;
+}
+
+.request-stat {
+    background: white;
+    padding: 27px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 9px 25px rgba(38, 55, 110, .10);
+    border-bottom: 5px solid #2457e6;
+}
+
+.request-stat:nth-child(2) { border-color: #00a99d; }
+.request-stat:nth-child(3) { border-color: #713ee8; }
+
+.request-stat h2 {
+    font-size: 38px;
+    font-weight: 900;
+    color: #2457e6;
+    margin-bottom: 7px;
+}
+
+.request-stat p {
+    font-size: 18px;
+    font-weight: 800;
+    color: #243451;
+}
+
+.request-form-panel {
+    background: white;
+    padding: 38px;
+    border-radius: 22px;
+    box-shadow: 0 12px 30px rgba(38, 55, 110, .12);
+    margin-bottom: 40px;
+}
+
+.panel-heading { margin-bottom: 28px; }
+
+.panel-heading span,
+.recent-requests-heading span {
+    color: #2457e6;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.panel-heading h2,
+.recent-requests-heading h2 {
+    font-size: 30px;
+    font-weight: 900;
+    color: #172554;
+    margin: 7px 0;
+}
+
+.panel-heading p {
+    color: #64748b;
+    font-size: 17px;
+}
+
+.request-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 23px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group.full-width { grid-column: 1 / -1; }
+
+.form-group label {
+    font-size: 17px;
+    font-weight: 800;
+    color: #243451;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 15px 16px;
+    border: 2px solid #dce4f2;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 16px;
+    color: #243451;
+    background: #fbfcff;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #5268ed;
+    box-shadow: 0 0 0 3px rgba(82, 104, 237, .12);
+}
+
+.form-group textarea {
+    min-height: 145px;
+    resize: vertical;
+}
+
+.submit-request-btn {
+    grid-column: 1 / -1;
+    border: none;
+    border-radius: 10px;
+    padding: 17px 28px;
+    background: linear-gradient(110deg, #2457e6, #713ee8);
+    color: white;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.submit-request-btn:hover { opacity: .9; }
+
+.form-note {
+    grid-column: 1 / -1;
+    font-size: 14px;
+    color: #64748b;
+    margin-top: -10px;
+}
+
+.recent-requests-section { margin-top: 40px; }
+
+.recent-requests-heading { margin-bottom: 20px; }
+
+.request-table-wrapper {
+    background: white;
+    padding: 18px;
+    border-radius: 18px;
+    box-shadow: 0 10px 28px rgba(38, 55, 110, .12);
+    overflow-x: auto;
+}
+
+.request-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.request-table th {
+    background: linear-gradient(110deg, #2457e6, #713ee8);
+    color: white;
+    text-align: left;
+    padding: 19px 17px;
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.request-table td {
+    padding: 19px 17px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #334155;
+    border-bottom: 1px solid #e5eaf3;
+}
+
+.request-table tr:nth-child(even) { background: #f1f5ff; }
+
+.status {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.status-pending { color: #a16207; background: #fef3c7; }
+.status-approved { color: #047857; background: #d1fae5; }
+.status-completed { color: #1d4ed8; background: #dbeafe; }
+
+.empty-message {
+    text-align: center;
+    padding: 35px !important;
+    color: #64748b !important;
+}
+
+@media (max-width: 768px) {
+    .requests-page { padding: 30px 0 50px; }
+    .requests-container { width: 94%; }
+    .requests-banner { padding: 28px; }
+    .requests-banner h1 { font-size: 34px; }
+    .requests-banner p { font-size: 17px; }
+    .request-stats { grid-template-columns: 1fr; gap: 15px; }
+    .request-form-panel { padding: 23px; }
+    .panel-heading h2,
+    .recent-requests-heading h2 { font-size: 25px; }
+    .request-form { grid-template-columns: 1fr; }
+    .form-group.full-width,
+    .submit-request-btn,
+    .form-note { grid-column: auto; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="requests-page">
+    <div class="requests-container">
+
+        <div class="requests-banner">
+            <span class="eyebrow">COMMUNITY SUPPORT</span>
+            <h1>Help Requests</h1>
+            <p>Submit a request for essential supplies and community support.</p>
+        </div>
+
+        <div class="request-stats">
+            <div class="request-stat">
+                <h2>{{ all_requests.count }}</h2>
+                <p>Total Requests</p>
+            </div>
+
+            <div class="request-stat">
+                <h2>{{ all_requests|length }}</h2>
+                <p>Requests Recorded</p>
+            </div>
+
+            <div class="request-stat">
+                <h2>{{ all_requests|length }}</h2>
+                <p>Requests in Database</p>
+            </div>
+        </div>
+
+        <div class="request-form-panel">
+            <div class="panel-heading">
+                <span>REQUEST ASSISTANCE</span>
+                <h2>Submit a Help Request</h2>
+                <p>Provide your details and describe the support you need.</p>
+            </div>
+
+            <form class="request-form" method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="full-name">Full Name</label>
+                    <input type="text" id="full-name" name="full_name"
+                           placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-number">Contact Number</label>
+                    <input type="tel" id="contact-number" name="contact_number"
+                           placeholder="Enter your contact number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="help-category">Type of Help Needed</label>
+                    <select id="help-category" name="category" required>
+                        <option value="">Select a category</option>
+                        <option value="Food">Food</option>
+                        <option value="Drinking Water">Drinking Water</option>
+                        <option value="Medical Supplies">Medical Supplies</option>
+                        <option value="Shelter">Shelter</option>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Rescue Support">Rescue Support</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" name="location"
+                           placeholder="Enter your area or city" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="people">Number of People</label>
+                    <input type="number" id="people" name="people"
+                           min="1" placeholder="Enter number of people" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="urgency">Request Priority</label>
+                    <select id="urgency" name="urgency" required>
+                        <option value="">Select priority</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="description">Describe Your Request</label>
+                    <textarea id="description" name="description"
+                              placeholder="Describe the support you need..."
+                              required></textarea>
+                </div>
+
+                <button type="submit" class="submit-request-btn">
+                    Submit Help Request
+                </button>
+
+                <p class="form-note">
+                    Please provide accurate information so requests can be reviewed appropriately.
+                </p>
+            </form>
+        </div>
+
+        <section class="recent-requests-section">
+            <div class="recent-requests-heading">
+                <span>REQUEST ACTIVITY</span>
+                <h2>Recent Help Requests</h2>
+            </div>
+
+            <div class="request-table-wrapper">
+                <table class="request-table">
+                    <thead>
+                        <tr>
+                            <th>Request ID</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Location</th>
+                            <th>People</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in all_requests %}
+                        <tr>
+                            <td>RM{{ item.id|stringformat:"03d" }}</td>
+                            <td>{{ item.full_name }}</td>
+                            <td>{{ item.category }}</td>
+                            <td>{{ item.location }}</td>
+                            <td>{{ item.people }}</td>
+                            <td>{{ item.urgency }}</td>
+                            <td>
+                                {% if item.status == 'Pending' %}
+                                    <span class="status status-pending">Pending</span>
+                                {% elif item.status == 'Approved' %}
+                                    <span class="status status-approved">Approved</span>
+                                {% else %}
+                                    <span class="status status-completed">Completed</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="7" class="empty-message">
+                                No help requests have been submitted yet.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+</section>
+{% endblock %}

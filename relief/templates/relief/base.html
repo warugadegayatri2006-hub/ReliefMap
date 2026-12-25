@@ -1,0 +1,99 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ReliefMap{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'relief/css/style.css' %}">
+
+    <style>
+        html,
+        body {
+            min-height: 100%;
+            margin: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1 0 auto;
+        }
+
+        .site-footer {
+            margin-top: auto;
+            flex-shrink: 0;
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container header-content">
+
+            <a href="{% url 'home' %}" class="brand">
+                <span class="brand-icon">✚</span>
+                <span>
+                    <strong>ReliefMap</strong>
+                    <small>Disaster Relief Coordination</small>
+                </span>
+            </a>
+
+            <nav class="main-nav">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'map' %}">Relief Map</a>
+                <a href="{% url 'requests' %}">Requests</a>
+                <a href="{% url 'resources' %}">Resources</a>
+                <a href="{% url 'volunteer' %}">Volunteer</a>
+                <a href="{% url 'about' %}">About</a>
+                <a href="{% url 'contact' %}">Contact</a>
+
+                {% if user.is_authenticated %}
+                    <a href="{% url 'profile' %}">My Profile</a>
+                {% else %}
+                    <a href="{% url 'login' %}">Login</a>
+                    <a href="{% url 'register' %}">Register</a>
+                {% endif %}
+            </nav>
+
+            {% if user.is_superuser %}
+                <a href="{% url 'dashboard' %}" class="header-button">
+                    Admin
+                </a>
+            {% endif %}
+
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+
+            <div>
+                <h2>Relief<span>Map</span></h2>
+                <p>Connecting communities. Coordinating relief.</p>
+            </div>
+
+            <p>Connecting people with essential relief resources.</p>
+
+            <p>© 2026 ReliefMap</p>
+
+        </div>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

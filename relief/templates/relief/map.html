@@ -1,0 +1,250 @@
+
+{% extends 'relief/base.html' %}
+
+{% block title %}Disaster Map | ReliefMap{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+.map-page {
+    padding: 55px 0 85px;
+    background: linear-gradient(135deg, #edf3ff, #f4edff, #e3fff9);
+}
+.map-banner {
+    padding: 45px;
+    border-radius: 25px;
+    color: white;
+    background: linear-gradient(120deg, #142e82, #315ee8, #713ee8);
+    margin-bottom: 35px;
+}
+.map-banner h1 { font-size: 48px; font-weight: 900; }
+.map-banner p { font-size: 21px; color: #e5edff; }
+
+.map-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 35px;
+}
+.map-stat {
+    padding: 27px;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 10px 28px rgba(31,58,138,.12);
+    border-bottom: 5px solid #2457e6;
+}
+.map-stat:nth-child(2) { border-color: #00a99d; }
+.map-stat:nth-child(3) { border-color: #713ee8; }
+.map-stat h2 { font-size: 36px; font-weight: 900; color: #2457e6; }
+.map-stat p { font-size: 18px; font-weight: 800; color: #243451; }
+
+.map-panel {
+    background: white;
+    padding: 25px;
+    border-radius: 24px;
+    box-shadow: 0 14px 35px rgba(31,58,138,.15);
+}
+.map-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.map-panel-heading h2 { font-size: 28px; font-weight: 900; color: #172554; }
+.map-live-label {
+    padding: 9px 16px;
+    border-radius: 30px;
+    color: #2457e6;
+    background: #e5edff;
+    font-size: 15px;
+    font-weight: 800;
+}
+#relief-map {
+    width: 100%;
+    height: 570px;
+    border-radius: 17px;
+    border: 2px solid #dce5ff;
+    background: #e8edf5;
+}
+.map-legend-new {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 22px;
+    margin-top: 22px;
+    border-radius: 15px;
+    background: linear-gradient(120deg, #edf3ff, #e9fff9);
+}
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: 800;
+    color: #243451;
+}
+.legend-dot { width: 17px; height: 17px; border-radius: 50%; }
+.legend-red { background: #ef4444; }
+.legend-green { background: #00a99d; }
+.legend-blue { background: #2457e6; }
+
+.map-information {
+    margin-top: 28px;
+    padding: 28px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #e8edff, #e3fff9);
+}
+.map-information h3 {
+    font-size: 24px;
+    font-weight: 900;
+    color: #172554;
+    margin-bottom: 10px;
+}
+.map-information p { font-size: 18px; color: #52627c; }
+
+@media (max-width: 768px) {
+    .map-banner { padding: 28px; }
+    .map-banner h1 { font-size: 35px; }
+    .map-stat-grid { grid-template-columns: 1fr; }
+    #relief-map { height: 430px; }
+    .map-panel { padding: 14px; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="map-page">
+    <div class="container">
+
+        <div class="map-banner">
+            <h1>Interactive Disaster Map</h1>
+            <p>Explore relief locations, emergency support points and important areas through an interactive map.</p>
+        </div>
+
+        <div class="map-stat-grid">
+            <div class="map-stat">
+                <h2>03</h2>
+                <p>Sample Disaster Locations</p>
+            </div>
+            <div class="map-stat">
+                <h2>05</h2>
+                <p>Sample Relief Points</p>
+            </div>
+            <div class="map-stat">
+                <h2>08</h2>
+                <p>Map Demonstration Markers</p>
+            </div>
+        </div>
+
+        <div class="map-panel">
+            <div class="map-panel-heading">
+                <h2>Explore Relief Locations</h2>
+                <span class="map-live-label">Interactive Map</span>
+            </div>
+
+            <div id="relief-map"></div>
+
+            <div class="map-legend-new">
+                <div class="legend-item">
+                    <span class="legend-dot legend-red"></span>
+                    Sample Disaster Location
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot legend-green"></span>
+                    Sample Relief Centre
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot legend-blue"></span>
+                    Sample Support Point
+                </div>
+            </div>
+        </div>
+
+        <div class="map-information">
+            <h3>How to use the map</h3>
+            <p>Move around the map, zoom in and out, and select a coloured marker to view its location information.</p>
+            <p style="margin-top:12px;">Locations shown are illustrative sample data, not verified live disaster reports.</p>
+        </div>
+
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const map = L.map("relief-map").setView([20.5937, 78.9629], 5);
+
+    // Public Humanitarian map tiles - no API key required
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png",
+        {
+            subdomains: ["a", "b", "c"],
+            maxZoom: 19,
+            attribution:
+                '&copy; OpenStreetMap contributors | Humanitarian map style'
+        }
+    ).addTo(map);
+
+    function addMarker(lat, lng, title, description, color) {
+        const markerIcon = L.divIcon({
+            className: "custom-map-marker",
+            html: `<div style="
+                width:22px;
+                height:22px;
+                background:${color};
+                border:3px solid white;
+                border-radius:50%;
+                box-shadow:0 3px 10px rgba(0,0,0,.35);
+            "></div>`,
+            iconSize: [22, 22],
+            iconAnchor: [11, 11]
+        });
+
+        L.marker([lat, lng], {icon: markerIcon})
+            .addTo(map)
+            .bindPopup(`
+                <div style="font-family:Arial;min-width:180px">
+                    <h3 style="color:#2457e6">${title}</h3>
+                    <p>${description}</p>
+                </div>
+            `);
+    }
+
+    addMarker(19.0760, 72.8777, "Mumbai",
+        "Illustrative sample disaster location.", "#ef4444");
+
+    addMarker(18.5204, 73.8567, "Pune",
+        "Illustrative sample relief centre.", "#00a99d");
+
+    addMarker(16.7050, 74.2433, "Kolhapur",
+        "Illustrative sample support point.", "#2457e6");
+
+    addMarker(13.0827, 80.2707, "Chennai",
+        "Illustrative sample disaster location.", "#ef4444");
+
+    addMarker(17.3850, 78.4867, "Hyderabad",
+        "Illustrative sample relief centre.", "#00a99d");
+
+    addMarker(12.9716, 77.5946, "Bengaluru",
+        "Illustrative sample support point.", "#2457e6");
+
+    addMarker(22.5726, 88.3639, "Kolkata",
+        "Illustrative sample disaster location.", "#ef4444");
+
+    addMarker(28.6139, 77.2090, "New Delhi",
+        "Illustrative sample relief centre.", "#00a99d");
+
+    setTimeout(function () {
+        map.invalidateSize();
+    }, 300);
+
+});
+</script>
+{% endblock %}

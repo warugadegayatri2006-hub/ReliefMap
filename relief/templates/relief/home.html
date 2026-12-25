@@ -1,0 +1,185 @@
+
+{% extends 'relief/base.html' %}
+{% load static %}
+
+{% block title %}Home | ReliefMap{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="container hero-content">
+
+        <div class="hero-text">
+            <span class="eyebrow">DISASTER RELIEF COORDINATION PLATFORM</span>
+
+            <h1>
+                Disaster Relief<br>
+                Starts With <span>Us.</span>
+            </h1>
+
+            <p>
+                A powerful platform connecting disaster-affected communities
+                with volunteers, shelters and essential resources.
+                Together, we can make a difference.
+            </p>
+
+            <div class="hero-actions">
+                <a href="{% url 'requests' %}" class="btn btn-primary">
+                    Request Help
+                </a>
+
+                <a href="{% url 'volunteer' %}" class="btn btn-secondary">
+                    Become a Volunteer
+                </a>
+            </div>
+
+            <p class="demo-note">
+                Academic project demonstration. Not an official emergency service.
+            </p>
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1000"
+                alt="Community volunteers helping people">
+        </div>
+
+    </div>
+</section>
+
+
+
+
+<section class="stats-section">
+    <div class="container stats-grid">
+
+        <div class="stat-card">
+            <h2>{{ total_requests }}</h2>
+            <p>Total Help Requests</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ total_volunteers }}</h2>
+            <p>Registered Volunteers</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ total_resources }}</h2>
+            <p>Available Resources</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>24/7</h2>
+            <p>Platform Access</p>
+        </div>
+
+    </div>
+</section>
+
+
+<section class="home-services">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">OUR KEY FEATURES</span>
+            <h2>How ReliefMap Helps</h2>
+            <p>Everything needed to coordinate disaster relief in one place.</p>
+        </div>
+
+        <div class="card-grid">
+
+            <div class="service-card">
+                <div class="service-icon">📍</div>
+                <h3>Interactive Disaster Map</h3>
+                <p>Explore disaster locations, shelters and nearby resources.</p>
+                <a href="{% url 'map' %}">Explore Map →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🤝</div>
+                <h3>Request Help</h3>
+                <p>Submit requests for food, water, shelter and essential supplies.</p>
+                <a href="{% url 'requests' %}">Request Support →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">❤️</div>
+                <h3>Volunteer Registration</h3>
+                <p>Register as a volunteer and participate in relief activities.</p>
+                <a href="{% url 'volunteer' %}">Join Volunteers →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🏠</div>
+                <h3>Shelters and Resources</h3>
+                <p>Find sample shelter information and available resources.</p>
+                <a href="{% url 'resources' %}">View Resources →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">👤</div>
+                <h3>User Profile</h3>
+                <p>Manage your account and view your submitted requests.</p>
+                <a href="{% url 'profile' %}">My Profile →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>Admin Dashboard</h3>
+                <p>Manage requests, volunteers and resources through administration.</p>
+                <a href="{% url 'dashboard' %}">Open Dashboard →</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="home-map-preview">
+    <div class="container map-preview-content">
+
+        <div>
+            <span class="eyebrow">LOCATION-BASED RELIEF</span>
+            <h2>Find Help. Find Resources.</h2>
+
+            <p>
+                Explore disaster locations, shelters and relief resources
+                through our interactive mapping system.
+            </p>
+
+            <a href="{% url 'map' %}" class="btn btn-primary">
+                Explore Disaster Map
+            </a>
+        </div>
+
+        <div class="map-preview-card">
+            <div class="map-preview-icon">🗺️</div>
+            <h3>ReliefMap</h3>
+            <p>Interactive disaster map</p>
+            <a href="{% url 'map' %}">Open Map →</a>
+        </div>
+
+    </div>
+</section>
+
+<section class="home-about">
+    <div class="container about-preview">
+
+        <div>
+            <span class="eyebrow">ABOUT OUR PROJECT</span>
+            <h2>Technology With a Purpose</h2>
+        </div>
+
+        <p>
+            ReliefMap is an academic disaster relief coordination platform
+            designed to connect affected people, volunteers and resource
+            providers through a centralized digital system.
+        </p>
+
+        <a href="{% url 'about' %}" class="btn btn-secondary">
+            Learn About Us
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}
