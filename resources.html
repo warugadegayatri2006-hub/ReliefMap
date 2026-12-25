@@ -1,0 +1,202 @@
+
+{% extends 'relief/base.html' %}
+
+{% block title %}Relief Resources | ReliefMap{% endblock %}
+
+{% block content %}
+
+<style>
+.resources-page {
+    background: #f2f6ff;
+    padding: 45px 20px 70px;
+    min-height: 650px;
+}
+
+.resources-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.resources-banner {
+    background: linear-gradient(120deg, #173b83, #3868d8, #16a6a0);
+    color: white;
+    padding: 40px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+.resources-banner h1 {
+    font-size: 36px;
+    margin: 0 0 12px;
+}
+
+.resources-banner p {
+    font-size: 17px;
+    margin: 0;
+    line-height: 1.7;
+}
+
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.resource-card {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(20, 50, 100, 0.08);
+    border-left: 5px solid #3868d8;
+}
+
+.resource-icon {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.resource-card h2 {
+    color: #173b83;
+    font-size: 23px;
+    margin: 0 0 12px;
+}
+
+.resource-type {
+    color: #3868d8;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.resource-details {
+    color: #52627a;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-top: 12px;
+}
+
+.availability {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 7px 13px;
+    border-radius: 20px;
+    background: #dff7ec;
+    color: #08764d;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.unavailable {
+    background: #ffe6e6;
+    color: #b42318;
+}
+
+.empty-resources {
+    background: white;
+    padding: 45px 20px;
+    border-radius: 16px;
+    text-align: center;
+    color: #64748b;
+    font-size: 17px;
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 850px) {
+    .resource-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .resource-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .resources-banner {
+        padding: 25px;
+    }
+
+    .resources-banner h1 {
+        font-size: 28px;
+    }
+}
+</style>
+
+<section class="resources-page">
+    <div class="resources-container">
+
+        <div class="resources-banner">
+            <h1>Relief Resources</h1>
+            <p>
+                Explore available food, water, medical supplies,
+                shelter and other essential relief resources.
+            </p>
+        </div>
+
+        <div class="resource-grid">
+
+            {% for item in all_resources %}
+
+            <div class="resource-card">
+
+                <div class="resource-icon">
+                    {% if item.resource_type == 'Food' %}
+                        🍚
+                    {% elif item.resource_type == 'Water' %}
+                        💧
+                    {% elif item.resource_type == 'Medical' %}
+                        🏥
+                    {% elif item.resource_type == 'Clothing' %}
+                        👕
+                    {% elif item.resource_type == 'Shelter' %}
+                        🏠
+                    {% elif item.resource_type == 'Rescue Equipment' %}
+                        🚑
+                    {% else %}
+                        📦
+                    {% endif %}
+                </div>
+
+                <h2>{{ item.name }}</h2>
+
+                <div class="resource-type">
+                    {{ item.resource_type }}
+                </div>
+
+                <div class="resource-details">
+                    <strong>Quantity:</strong> {{ item.quantity }}<br>
+                    <strong>Location:</strong> {{ item.location }}<br>
+
+                    {% if item.description %}
+                        <strong>Description:</strong>
+                        {{ item.description }}
+                    {% endif %}
+                </div>
+
+                {% if item.is_available %}
+                    <span class="availability">Available</span>
+                {% else %}
+                    <span class="availability unavailable">
+                        Unavailable
+                    </span>
+                {% endif %}
+
+            </div>
+
+            {% empty %}
+
+            <div class="empty-resources">
+                <h2>No Resources Added Yet</h2>
+                <p>
+                    Resources added by the administrator
+                    will appear here.
+                </p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

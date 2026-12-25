@@ -1,0 +1,138 @@
+{% extends 'relief/base.html' %}
+
+{% block title %}Contact Us | ReliefMap{% endblock %}
+
+{% block content %}
+<style>
+.contact-section {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 25px;
+}
+.contact-banner {
+    background: linear-gradient(135deg, #0878c9, #13b8a6);
+    color: white;
+    padding: 45px 30px;
+    border-radius: 20px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+.contact-banner h1 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+.contact-banner p {
+    font-size: 18px;
+}
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 25px;
+}
+.contact-info, .contact-form {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 5px 22px rgba(0,0,0,0.08);
+}
+.contact-info h2, .contact-form h2 {
+    color: #0878c9;
+    margin-bottom: 20px;
+}
+.contact-info p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+.contact-form label {
+    display: block;
+    font-weight: bold;
+    margin: 15px 0 7px;
+}
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccd8e2;
+    border-radius: 9px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+.contact-form textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+.contact-form button {
+    margin-top: 20px;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #0878c9, #13b8a6);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.success-message {
+    background: #e3f8ed;
+    color: #176b3a;
+    padding: 14px;
+    border-radius: 9px;
+    margin-bottom: 15px;
+}
+@media (max-width: 750px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+    .contact-banner h1 {
+        font-size: 30px;
+    }
+}
+</style>
+
+<section class="contact-section">
+
+    <div class="contact-banner">
+        <h1>Contact ReliefMap</h1>
+        <p>Have a question or suggestion? Send us a message.</p>
+    </div>
+
+    <div class="contact-layout">
+
+        <div class="contact-info">
+            <h2>Get in Touch</h2>
+            <p>We welcome your questions, feedback and suggestions.</p>
+            <p>🌍 <strong>Platform:</strong> ReliefMap</p>
+            <p>🤝 <strong>Purpose:</strong> Disaster relief coordination</p>
+            <p>💬 <strong>Support:</strong> Contact form messages</p>
+        </div>
+
+        <div class="contact-form">
+            <h2>Send a Message</h2>
+
+            {% if request.GET.sent %}
+                <div class="success-message">
+                    Your message has been submitted successfully!
+                </div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label>Full Name</label>
+                <input type="text" name="full_name" required>
+
+                <label>Email Address</label>
+                <input type="email" name="email" required>
+
+                <label>Subject</label>
+                <input type="text" name="subject" required>
+
+                <label>Your Message</label>
+                <textarea name="message" required></textarea>
+
+                <button type="submit">Send Message →</button>
+            </form>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

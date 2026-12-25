@@ -1,0 +1,146 @@
+
+{% extends 'relief/base.html' %}
+
+{% block title %}Register | ReliefMap{% endblock %}
+
+{% block content %}
+<style>
+    .register-section {
+        min-height: 75vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 45px 20px;
+        background: linear-gradient(135deg, #e0f7fa, #e8eaf6);
+    }
+
+    .register-card {
+        width: 100%;
+        max-width: 480px;
+        background: white;
+        padding: 38px;
+        border-radius: 18px;
+        box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+    }
+
+    .register-card h1 {
+        text-align: center;
+        color: #123b63;
+        margin-bottom: 10px;
+    }
+
+    .register-card .intro {
+        text-align: center;
+        color: #64748b;
+        margin-bottom: 28px;
+    }
+
+    .register-card label {
+        display: block;
+        font-weight: 600;
+        margin: 15px 0 7px;
+        color: #243b53;
+    }
+
+    .register-card input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 16px;
+        box-sizing: border-box;
+    }
+
+    .register-card input:focus {
+        outline: 2px solid #38bdf8;
+        border-color: #0284c7;
+    }
+
+    .register-button {
+        width: 100%;
+        margin-top: 25px;
+        padding: 14px;
+        border: none;
+        border-radius: 9px;
+        background: linear-gradient(135deg, #087eae, #075985);
+        color: white;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .register-button:hover {
+        opacity: 0.9;
+    }
+
+    .register-card .login-link {
+        text-align: center;
+        margin-top: 22px;
+        color: #475569;
+    }
+
+    .register-card a {
+        color: #0284c7;
+        font-weight: bold;
+    }
+
+    .field-errors {
+        color: #dc2626;
+        font-size: 14px;
+        margin-top: 5px;
+    }
+
+    .helptext {
+        display: block;
+        color: #64748b;
+        font-size: 13px;
+        margin-top: 5px;
+    }
+</style>
+
+<section class="register-section">
+    <div class="register-card">
+        <h1>Create Account</h1>
+        <p class="intro">Join ReliefMap and connect with your community.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% if field.errors %}
+                    <div class="field-errors">
+                        {{ field.errors }}
+                    </div>
+                {% endif %}
+
+                {% if field.help_text %}
+                    <small class="helptext">
+                        {{ field.help_text }}
+                    </small>
+                {% endif %}
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                <div class="field-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <button type="submit" class="register-button">
+                Create Account
+            </button>
+        </form>
+
+        <p class="login-link">
+            Already have an account?
+            <a href="{% url 'login' %}">Login here</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

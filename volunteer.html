@@ -1,0 +1,269 @@
+
+{% extends 'relief/base.html' %}
+
+{% block title %}Volunteer | ReliefMap{% endblock %}
+
+{% block content %}
+
+<style>
+.volunteer-page {
+    background: #f2f6ff;
+    padding: 45px 20px 70px;
+    min-height: 650px;
+}
+
+.volunteer-container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+.volunteer-banner {
+    background: linear-gradient(120deg, #173b83, #3868d8, #16a6a0);
+    color: white;
+    padding: 40px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+.volunteer-banner h1 {
+    font-size: 36px;
+    margin: 0 0 12px;
+}
+
+.volunteer-banner p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.volunteer-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.volunteer-form,
+.volunteer-list {
+    background: white;
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(20, 50, 100, 0.08);
+}
+
+.volunteer-form h2,
+.volunteer-list h2 {
+    color: #173b83;
+    font-size: 25px;
+    margin-top: 0;
+}
+
+.volunteer-form label {
+    display: block;
+    color: #334155;
+    font-weight: 700;
+    margin: 16px 0 8px;
+    font-size: 15px;
+}
+
+.volunteer-form input,
+.volunteer-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.volunteer-form textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+
+.volunteer-form input:focus,
+.volunteer-form textarea:focus {
+    outline: 2px solid #3868d8;
+    border-color: #3868d8;
+}
+
+.volunteer-button {
+    width: 100%;
+    border: none;
+    background: #2454b8;
+    color: white;
+    padding: 15px;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 22px;
+}
+
+.volunteer-button:hover {
+    background: #173b83;
+}
+
+.volunteer-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.volunteer-card h3 {
+    color: #173b83;
+    font-size: 19px;
+    margin: 0 0 10px;
+}
+
+.volunteer-card p {
+    color: #52627a;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 5px 0;
+}
+
+.volunteer-empty {
+    color: #64748b;
+    text-align: center;
+    padding: 25px 10px;
+}
+
+@media (max-width: 800px) {
+    .volunteer-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .volunteer-banner {
+        padding: 25px;
+    }
+
+    .volunteer-banner h1 {
+        font-size: 28px;
+    }
+}
+</style>
+
+<section class="volunteer-page">
+    <div class="volunteer-container">
+
+        <div class="volunteer-banner">
+            <h1>Become a Volunteer</h1>
+            <p>
+                Join the ReliefMap volunteer community.
+                Register your skills and location to express
+                your interest in supporting relief activities.
+            </p>
+        </div>
+
+        <div class="volunteer-layout">
+
+            <div class="volunteer-form">
+
+                <h2>Volunteer Registration</h2>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <label for="full_name">Full Name</label>
+                    <input
+                        type="text"
+                        id="full_name"
+                        name="full_name"
+                        placeholder="Enter your name"
+                        maxlength="150"
+                        required
+                    >
+
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                    <label for="phone">Contact Number</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter contact number"
+                        maxlength="20"
+                        required
+                    >
+
+                    <label for="skills">Skills</label>
+                    <textarea
+                        id="skills"
+                        name="skills"
+                        placeholder="Example: First aid, teaching, cooking"
+                        maxlength="250"
+                        required
+                    ></textarea>
+
+                    <label for="location">Location</label>
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        placeholder="Enter your city or area"
+                        maxlength="200"
+                        required
+                    >
+
+                    <button type="submit" class="volunteer-button">
+                        Submit Registration
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="volunteer-list">
+
+                <h2>Registered Volunteers</h2>
+
+                {% for person in all_volunteers %}
+
+                <div class="volunteer-card">
+                    <h3>{{ person.full_name }}</h3>
+
+                    <p>
+                        <strong>Skills:</strong>
+                        {{ person.skills }}
+                    </p>
+
+                    <p>
+                        <strong>Location:</strong>
+                        {{ person.location }}
+                    </p>
+
+                    <p>
+                        <strong>Availability:</strong>
+                        {{ person.availability }}
+                    </p>
+                </div>
+
+                {% empty %}
+
+                <div class="volunteer-empty">
+                    <h3>No registrations yet</h3>
+                    <p>Registered volunteers will appear here.</p>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
